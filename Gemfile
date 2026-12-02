@@ -15,7 +15,7 @@ else
   gem 'rails', '~> 8.0'
 end
 # as asset pipeline
-gem 'sprockets-rails'
+gem 'propshaft'
 # as application server
 gem 'puma'
 # as templating engine
@@ -25,12 +25,6 @@ gem 'pg'
 
 # for appdata redirections (https -> http)
 gem 'open_uri_redirections'
-
-# for stylesheets
-gem 'sassc-rails'
-
-# as javascript asset compressor
-gem 'terser'
 
 # for translations
 gem 'fast_gettext', '>= 2.2.0'

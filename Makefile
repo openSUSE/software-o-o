@@ -41,7 +41,7 @@ log_files: prepare_dirs
 	touch $(DESTDIR)/var/log/apache2/software.opensuse.org-error.log
 
 cleanup: permission_cleanup
-	rm -rf tmp test log dist opensuse-theme-chameleon
+	rm -rf tmp test log dist
 	rm -f config/deploy.rb CONTRIBUTING.md Dockerfile LICENSE README.md TODO docker-compose.override.yml.example docker-compose.yml Gemfile.next Gemfile.next.lock
 	find . -name '*.[cha]' -print0 | xargs -0 rm
 	# remove .gitignore
@@ -61,22 +61,4 @@ permission_cleanup:
 	 chmod    o+X  .
 	 chmod -R o+rX public
 	 chmod -R o+rX public/assets/*
-
-update-chameleon:
-	rm -rf app/assets/stylesheets/chameleon
-	mkdir -p app/assets/stylesheets/chameleon
-	rm -rf app/assets/javascript/chameleon
-	mkdir -p app/assets/javascripts/chameleon
-	rm -rf app/assets/images/chameleon
-	mkdir -p app/assets/images/chameleon
-	rm -rf app/assets/fonts/chameleon
-	mkdir -p app/assets/fonts/chameleon
-	cp -r opensuse-theme-chameleon/dist/js/* app/assets/javascripts/chameleon/
-	cp -r opensuse-theme-chameleon/dist/css/* app/assets/stylesheets/chameleon/
-	cp -r opensuse-theme-chameleon/dist/fonts/* app/assets/fonts/chameleon/
-	cp -r opensuse-theme-chameleon/dist/images/* app/assets/images/chameleon/
-
-        # Fix font paths to be picked up by Rails
-	sed -i 's,url("../fonts/,font_url("chameleon/,g' app/assets/stylesheets/chameleon/chameleon.css
-	mv app/assets/stylesheets/chameleon/chameleon.css app/assets/stylesheets/chameleon/chameleon.css.scss
 

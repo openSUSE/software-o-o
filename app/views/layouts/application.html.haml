@@ -14,8 +14,11 @@
     %link{ href: 'https://software.opensuse.org/favicon.ico',
            rel: 'shortcut icon' }
 
-    = stylesheet_link_tag 'application'
-    = javascript_include_tag 'application'
+    <!-- Chameleon Style -->
+    %link{rel: 'stylesheet',
+          href: 'https://static.opensuse.org/chameleon-3.0/dist/css/chameleon.css' }
+    = stylesheet_link_tag "app"
+
   %body
     = render partial: 'layouts/navbar',
              locals: { hidesearchbox: @hide_search_box,
@@ -34,3 +37,10 @@
         = yield
 
     = render partial: 'layouts/footer'
+  <!-- jQuery Slim -->
+  %script{ src: 'https://static.opensuse.org/chameleon-3.0/dist/js/jquery.slim.js', defer: true }
+  <!-- Bootstrap Script -->
+  %script{ src: 'https://static.opensuse.org/chameleon-3.0/dist/js/bootstrap.bundle.js', defer: true }
+  <!-- Chameleon Script -->
+  %script{ src: 'https://static.opensuse.org/chameleon-3.0/dist/js/chameleon.js', defer: true }
+  = javascript_include_tag "piwik"
