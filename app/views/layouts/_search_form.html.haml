@@ -10,6 +10,6 @@
               = text_field_tag 'q', @query, :id => 'search-form', :class => 'form-control', :placeholder => _('Search packages...'), :autocomplete => 'off', :autofocus => true, :size => '60'
         .col-md-auto.btn-group.d-flex
           %button.btn.btn-primary.ml-auto.d-flex.align-items-center#search-button{ type: 'submit' }
-            = icon 'search'
+            = render(partial: "icons/search", locals: { size: nil }, formats: :svg)
             %span.ml-1= _('Search')
 
