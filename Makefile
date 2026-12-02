@@ -16,8 +16,8 @@ build_mo: build
 	bundle.ruby$(RUBY_VERSION) exec rake makemo
 
 build_assets: build
-	bundle.ruby$(RUBY_VERSION) exec rake --trace assets:precompile RAILS_ENV=production RAILS_GROUPS=assets
-	bundle.ruby$(RUBY_VERSION) exec rake --trace tmp:clear RAILS_ENV=production
+	bundle.ruby$(RUBY_VERSION) exec rake assets:precompile
+	bundle.ruby$(RUBY_VERSION) exec rake tmp:clear
 
 prepare_dirs:
 	install -d -m 755 $(DESTDIR)/srv/www/vhosts/opensuse.org/software/current

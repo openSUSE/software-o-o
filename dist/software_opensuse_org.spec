@@ -118,6 +118,7 @@ fi
 %{basedir}/README.i18n
 %{basedir}/Rakefile
 %{basedir}/config.ru
+%{basedir}/dotenv.example
 %{basedir}/app
 %{basedir}/bin
 %dir %{basedir}/config
@@ -129,6 +130,10 @@ fi
 %{basedir}/config/environments
 %{basedir}/config/initializers
 %{basedir}/config/locales
+%{basedir}/config/database.yml
+%{basedir}/config/importmap.rb
+%{basedir}/config/storage.yml
+%{basedir}/db
 %{basedir}/lib
 %dir %{basedir}/public
 %{basedir}/public/400.html
@@ -147,7 +152,6 @@ fi
 %dir %{basedir}/log/
 %dir %{basedir}/tmp/
 %dir %{basedir}/tmp/pids
-%dir %{basedir}/public/images
 %ghost %attr(0644,%{run_as_user},%{run_as_group}) %{basedir}/log/production.log
 %config(noreplace) %{basedir}/config/default_searches.yml
 %config(noreplace) %{basedir}/config/options.yml
