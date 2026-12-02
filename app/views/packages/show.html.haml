@@ -1,0 +1,27 @@
+%body
+  %header.my-5
+    .container
+      .row
+        .col-md-6
+          = render partial: 'screenshot_carousel'
+        .col-md-6
+          %h1
+            = @package.title
+          %p
+            - categories = @package.categories.pluck(:name).each do |category|
+              %span.badge.badge-secondary
+                = category
+          %p
+            %strong
+              = @package.summary
+          %p
+            = @package.description
+          %ul.list-inline
+            %li.list-inline-item
+              = _('Version')
+              = @package.release
+          .zypper-install
+            %code
+              zypper in #{@package.name}
+
+
