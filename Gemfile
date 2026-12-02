@@ -20,6 +20,8 @@ gem 'sprockets-rails'
 gem 'puma'
 # as templating engine
 gem 'haml-rails', '~> 2.0'
+# as database
+gem 'pg'
 
 # for appdata redirections (https -> http)
 gem 'open_uri_redirections'
@@ -43,6 +45,12 @@ gem 'dotenv-rails'
 
 # for logging
 gem 'lograge'
+
+# as scheduler
+gem 'clockwork'
+
+# as ActiveJob backend
+gem 'delayed_job_active_record'
 
 # as error catcher
 gem 'sentry-rails'
@@ -72,6 +80,10 @@ gem 'faraday-http-cache'
 gem 'faraday-mashify'
 gem 'faraday-retry'
 
+# for uncompressing files
+gem 'zlib'
+gem 'zstd-ruby'
+
 # needed to collect translatable strings
 # not needed at production
 group :development do
@@ -79,6 +91,8 @@ group :development do
   # we only need the rake tasks
   gem 'gettext', '>= 3.4.2', require: false
   gem 'ruby_parser', require: false
+  # for DB schema comments
+  gem 'annotaterb'
 end
 
 group :test do
@@ -100,4 +114,3 @@ group :development, :test do
   gem 'pry'
   gem 'next_rails'
 end
-
