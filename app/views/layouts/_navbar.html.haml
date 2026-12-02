@@ -11,7 +11,7 @@
 
   %button.navbar-toggler{ type: 'button', data: { toggle: 'collapse',
                                                   target: '#navbar-collapse' } }
-    = icon 'navbar_toggle'
+    = render(partial: "icons/navbar_toggle", locals: { size: nil }, formats: :svg)
 
   .collapse.navbar-collapse#navbar-collapse
     %ul.nav.navbar-nav.mr-auto.flex-md-shrink-0
@@ -24,7 +24,7 @@
                   id: 'locale-menu-link', role: 'button',
                   'data-toggle': 'dropdown', aria: { haspopup: 'true',
                                                      expanded: 'false' } do
-          = icon 'navbar_locale'
+          = render(partial: "icons/navbar_toggle", locals: { size: nil }, formats: :svg)
           %span.selected-language= LANGUAGE_NAMES[current_language]
           %span.caret
         .dropdown-menu.dropdown-menu-right
@@ -35,6 +35,6 @@
   %button.navbar-toggler.megamenu-toggler{ type: 'button',
                                            data: { toggle: 'collapse',
                                                    target: '#megamenu' } }
-    = icon 'megamenu_toggle'
+    = render(partial: "icons/megamenu_toggle", locals: { size: nil }, formats: :svg)
 
 .megamenu.collapse#megamenu
