@@ -134,12 +134,3 @@ VAR1=value1
 VAR2=value2
 ...
 ```
-
-## How to update opensuse-theme-chameleon assets
-
-```bash
-git submodule init
-git submodule update
-make
-```
-
