@@ -27,6 +27,7 @@ BuildRequires:  fdupes
 BuildRequires:  systemd-rpm-macros
 # needed by native extensions
 BuildRequires:  ruby%{ruby_version}-devel
+BuildRequires:  postgresql-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  libxslt-devel
 BuildRequires:  libsass-devel
