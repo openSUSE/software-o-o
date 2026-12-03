@@ -8,7 +8,7 @@
           %h1
             = @package.title
           %p
-            - categories = @package.categories.pluck(:name).each do |category|
+            - @package.categories.pluck(:name).each do |category|
               %span.badge.badge-secondary
                 = category
           %p
@@ -23,5 +23,3 @@
           .zypper-install
             %code
               zypper in #{@package.name}
-
-
