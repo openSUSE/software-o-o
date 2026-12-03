@@ -71,10 +71,6 @@ Rails.application.configure do
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 
-  # Compress assets using a preprocessor
-  config.assets.css_compressor = :sass
-  config.assets.js_compressor = :terser
-
   # Do not fallback to assets pipeline if a precompiled asset is missed.
   config.assets.compile = false
 

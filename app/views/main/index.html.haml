@@ -29,5 +29,5 @@
     - @categories.each do |category|
       .col-6.col-md-4.col-lg-3.my-3.d-flex.align-items-center
         = link_to(distribution_category_path(@distribution.name, category.name), class: 'text-body ml-2') do
-          %i{class: "fa #{category.icon}"}
+          %i{class: "fas #{category.icon}"}
           = category.name

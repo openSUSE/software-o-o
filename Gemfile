@@ -16,6 +16,7 @@ else
 end
 # as asset pipeline
 gem 'propshaft'
+gem "importmap-rails", "~> 2.2"
 # as application server
 gem 'puma'
 # as templating engine
