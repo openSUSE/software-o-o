@@ -32,9 +32,6 @@ gem 'fast_gettext', '>= 2.2.0'
 gem 'gettext_i18n_rails', '>= 1.8.1'
 gem 'rails-i18n'
 
-# for markdown in views
-gem 'redcarpet', '~> 3.5.1'
-
 # for setting environment variables
 gem 'dotenv-rails'
 
@@ -92,7 +89,6 @@ end
 
 group :test do
   gem 'capybara'
-  gem 'faker'
   gem 'haml_lint', require: false
   gem 'rubocop'
   gem 'rubocop-minitest'
@@ -101,8 +97,6 @@ group :test do
   gem 'rubocop-capybara'
   gem 'rubocop-i18n'
   gem 'selenium-webdriver'
-  gem 'vcr'
-  gem 'webmock'
 end
 
 group :development, :test do
