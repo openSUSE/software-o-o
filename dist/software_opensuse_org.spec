@@ -45,6 +45,8 @@ BuildRequires:  gettext-tools
 BuildRequires:  timezone
 # for building zlib
 BuildRequires:  valgrind-client-headers
+# for our sysuser
+BuildRequires:  systemd-rpm-macros
 
 #
 PreReq:         /usr/sbin/groupadd /usr/sbin/useradd
@@ -67,6 +69,16 @@ BuildArch:      noarch
 %description    apache2
 Exposes software.opensuse.org service as an apache virtual host
 
+%package -n system-user-soorun
+Summary: System user and group soorun
+Group:    System/Fhs
+Provides: user(soorun)
+Provides: group(soorun)
+%sysusers_requires
+
+%description -n system-user-soorun
+This package provides the system account and group 'soorun'.
+
 %prep
 %autosetup -n software-o-o-%{version} -p1
 
@@ -82,6 +94,8 @@ make RUBY_VERSION=%{ruby_version}
 /usr/sbin/groupadd -r %{run_as_group} &>/dev/null || :
 /usr/sbin/useradd -g %{run_as_group} -s /bin/false -r -c "Software.openSUSE.org" -d %{basedir} %{run_as_user} &>/dev/null || :
 %service_add_pre software_opensuse_org.service
+
+%pre -n system-user-obsrun -f obsrun.pre
 
 %post
 %service_add_post software_opensuse_org.service
@@ -167,3 +181,5 @@ fi
 %dir %{_sysconfdir}/logrotate.d
 %{_sysconfdir}/logrotate.d/%{name}-apache2
 
+%files -n system-user-obsrun
+%{_sysusersdir}/system-user-obsrun.conf
