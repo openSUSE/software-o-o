@@ -1,0 +1,63 @@
+.container
+  .row
+    .col-md-12
+      .py-3#search-result
+        - if @packages.blank? && @cards.blank?
+          #search-result-error
+            .alert.alert-warning#msg
+            = _('No packages found matching your search. ')
+        - else
+          .row#search-result-list
+            - @cards.each do |package|
+              .col-sm-6.col-md-4
+                .package-card.card.mb-4
+                  - if package.screenshots.empty?
+                    %a.card-img-top{ href: distribution_package_path(@distribution.name, package.name), style: "background-image: url(#{asset_path('default-screenshots/package.png')})" }
+                  - else
+                    %a.card-img-top{ href: distribution_package_path(@distribution.name, package.name), style: "background-image: url(#{url_for(package.screenshots.first)})" }
+                  .card-body
+                    %h4.card-title
+                      = link_to(distribution_package_path(distribution_name: @distribution.name, name: package.name)) do
+                        = highlight(package.name, params[:q])
+                    %p.card-text
+                      = highlight(package.summary, params[:q])
+          .row
+            .col-md-12
+              %table.table.table-striped.table-hover.table-dark
+                %thead.thead-light
+                  %tr
+                    %th{ scope: "col" } Name
+                    %th{ scope: "col" } Description
+                    %th{ scope: "col" } Version
+                %tbody
+                  - @packages.each do |package|
+                    %tr
+                      %th{ scope: "row" }
+                        = link_to(distribution_package_path(distribution_name: @distribution.name, name: package.name)) do
+                          = highlight(package.name, params[:q])
+                      %td
+                        = package.summary
+                      %td
+                        = package.version
+
+      %p.lead
+        = _('Not what you are looking for?')
+      %p
+        %button.btn.btn-primary{ 'data-target' => '#obs-danger-modal', 'data-toggle' => 'modal', type: 'button', disabled: true }
+          = _("Extend your search for")
+          %mark
+            #{params[:q]}
+          = _("in #{@distribution.name} packages on OBS. Coming Soon...")
+        .modal.fade#obs-danger-modal{ 'aria-hidden' => 'true', 'aria-labelledby' => 'obs-danger-modal-label', tabindex: '-1' }
+          .modal-dialog
+            .modal-content
+              .modal-header
+                %h5.modal-title#obs-danger-modal-label
+                  There be dragons!
+                %button.close{ 'aria-label' => 'Close', 'data-dismiss' => 'modal', type: 'button' }
+                  %span{ 'aria-hidden' => 'true' } ×
+              .modal-body
+                = _('You are entering dangerous territory. There are lots of unmaintained, unreviewed, insecure, thoughtless packages on OBS that can easily trash your installation')
+              .modal-footer
+                %button.btn.btn-secondary{ 'data-dismiss' => 'modal', type: 'button' } Take me out of here
+                %button.btn.btn-danger{ type: 'button' } Search OBS

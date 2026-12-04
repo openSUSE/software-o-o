@@ -48,4 +48,10 @@ Rails.application.configure do
 
   # Suppress logger output for asset requests.
   config.assets.quiet = true
+
+  # Store files in storage/
+  config.active_storage.service = :local
+
+  # Use DJ+ActiveRecord as ActiveJob backend
+  config.active_job.queue_adapter = :delayed_job
 end

@@ -27,6 +27,7 @@ BuildRequires:  fdupes
 BuildRequires:  systemd-rpm-macros
 # needed by native extensions
 BuildRequires:  ruby%{ruby_version}-devel
+BuildRequires:  postgresql-devel
 BuildRequires:  libxml2-devel
 BuildRequires:  libxslt-devel
 BuildRequires:  libsass-devel
@@ -44,6 +45,8 @@ BuildRequires:  gettext-tools
 BuildRequires:  timezone
 # for building zlib
 BuildRequires:  valgrind-client-headers
+# for our sysuser
+BuildRequires:  systemd-rpm-macros
 
 #
 PreReq:         /usr/sbin/groupadd /usr/sbin/useradd
@@ -66,6 +69,16 @@ BuildArch:      noarch
 %description    apache2
 Exposes software.opensuse.org service as an apache virtual host
 
+%package -n system-user-soorun
+Summary: System user and group soorun
+Group:    System/Fhs
+Provides: user(soorun)
+Provides: group(soorun)
+%sysusers_requires
+
+%description -n system-user-soorun
+This package provides the system account and group 'soorun'.
+
 %prep
 %autosetup -n software-o-o-%{version} -p1
 
@@ -81,6 +94,8 @@ make RUBY_VERSION=%{ruby_version}
 /usr/sbin/groupadd -r %{run_as_group} &>/dev/null || :
 /usr/sbin/useradd -g %{run_as_group} -s /bin/false -r -c "Software.openSUSE.org" -d %{basedir} %{run_as_user} &>/dev/null || :
 %service_add_pre software_opensuse_org.service
+
+%pre -n system-user-obsrun -f obsrun.pre
 
 %post
 %service_add_post software_opensuse_org.service
@@ -117,6 +132,7 @@ fi
 %{basedir}/README.i18n
 %{basedir}/Rakefile
 %{basedir}/config.ru
+%{basedir}/dotenv.example
 %{basedir}/app
 %{basedir}/bin
 %dir %{basedir}/config
@@ -128,6 +144,10 @@ fi
 %{basedir}/config/environments
 %{basedir}/config/initializers
 %{basedir}/config/locales
+%{basedir}/config/database.yml
+%{basedir}/config/importmap.rb
+%{basedir}/config/storage.yml
+%{basedir}/db
 %{basedir}/lib
 %dir %{basedir}/public
 %{basedir}/public/400.html
@@ -146,7 +166,6 @@ fi
 %dir %{basedir}/log/
 %dir %{basedir}/tmp/
 %dir %{basedir}/tmp/pids
-%dir %{basedir}/public/images
 %ghost %attr(0644,%{run_as_user},%{run_as_group}) %{basedir}/log/production.log
 %config(noreplace) %{basedir}/config/default_searches.yml
 %config(noreplace) %{basedir}/config/options.yml
@@ -162,3 +181,5 @@ fi
 %dir %{_sysconfdir}/logrotate.d
 %{_sysconfdir}/logrotate.d/%{name}-apache2
 
+%files -n system-user-obsrun
+%{_sysusersdir}/system-user-obsrun.conf
