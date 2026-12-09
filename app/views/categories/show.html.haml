@@ -1,0 +1,53 @@
+.container
+  .row
+    .col-md-12
+      .py-3#search-result
+        %h2
+          %i{ class: "fas #{@category.icon}" }
+          = @category.name
+        %ul.nav.justify-content-center.m-5
+          %li.nav-item
+            Related Categories:
+          - @related_categories.each do |category|
+            %li.nav-item
+              = link_to(distribution_category_path(@distribution.name, category.name), class: 'text-body ml-2') do
+                %i{ class: "fas #{category.icon}" }
+                = category.name
+        - if @cards.blank?
+          #search-result-error
+            .alert.alert-warning#msg
+            = _('No packages found matching your search. ')
+        - else
+          .row#search-result-list
+            - @cards.each do |package|
+              .col-sm-6.col-md-4
+                .package-card.card.mb-4
+                  - if package.screenshots.empty?
+                    %a.card-img-top{ href: distribution_package_path(@distribution.name, package.name), style: "background-image: url(#{asset_path('default-screenshots/package.png')})" }
+                  - else
+                    %a.card-img-top{ href: distribution_package_path(@distribution.name, package.name), style: "background-image: url(#{url_for(package.screenshots.first)})" }
+                  .card-body
+                    %h4.card-title
+                      = link_to(distribution_package_path(distribution_name: @distribution.name, name: package.name)) do
+                        = package.name
+                    %p.card-text
+                      = package.summary
+        - if @packages
+          .row
+            .col-md-12
+              %table.table.table-striped.table-hover.table-dark
+                %thead.thead-light
+                  %tr
+                    %th{ scope: "col" } Name
+                    %th{ scope: "col" } Description
+                    %th{ scope: "col" } Version
+                %tbody
+                  - @packages.each do |package|
+                    %tr
+                      %th{ scope: "row" }
+                        = link_to(distribution_package_path(distribution_name: @distribution.name, name: package.name)) do
+                          = highlight(package.name, params[:q])
+                      %td
+                        = package.summary
+                      %td
+                        = package.version

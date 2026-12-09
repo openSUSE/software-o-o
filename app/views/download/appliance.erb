@@ -22,7 +22,7 @@
 
 
   <div id="accordion">
-  
+
         <% @flavors.each do |flavor| %>
         <div class="card border-0">
           <div id="<%= flavor %>" class="collapse" aria-labelledby="heading<%= flavor %>" data-parent="#accordion">
@@ -30,11 +30,11 @@
               <div class="row w-100">
                 <% @data.select {|k,v| v[:flavor] == flavor }.each do |k,v| %>
                 <div class="text-center col">
-               
+
                   <h5><%= v[:flavor] + " " + _("Image:") %></h5>
                   <a href="https://download.opensuse.org/repositories/<%= @project %>/images/<%= k %>">
                     <button class="mb-3 mr-3 w-100 btn btn-primary">
-                      <%= icon "download" %>
+                      <%= render(partial: "icons/download", locals: { size: nil }, formats: :svg) %>
                       <span><%= k %></span>
                     </button>
                   </a>

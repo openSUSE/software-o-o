@@ -1,8 +1,16 @@
 !!! 5
 %html
   %head
-    = stylesheet_link_tag 'application'
-    = javascript_include_tag 'application'
+    <!-- Chameleon Style -->
+    %link{ rel: 'stylesheet',
+           href: 'https://static.opensuse.org/chameleon-3.0/dist/css/chameleon.css' }
 
   %body
     = yield
+
+  <!-- jQuery Slim -->
+  %script{ src: 'https://static.opensuse.org/chameleon-3.0/dist/js/jquery.slim.js', defer: true }
+  <!-- Bootstrap Script -->
+  %script{ src: 'https://static.opensuse.org/chameleon-3.0/dist/js/bootstrap.bundle.js', defer: true }
+  <!-- Chameleon Script -->
+  %script{ src: 'https://static.opensuse.org/chameleon-3.0/dist/js/chameleon.js', defer: true }

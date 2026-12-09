@@ -16,32 +16,35 @@ build_mo: build
 	bundle.ruby$(RUBY_VERSION) exec rake makemo
 
 build_assets: build
-	bundle.ruby$(RUBY_VERSION) exec rake --trace assets:precompile RAILS_ENV=production RAILS_GROUPS=assets
-	bundle.ruby$(RUBY_VERSION) exec rake --trace tmp:clear RAILS_ENV=production
+	bundle.ruby$(RUBY_VERSION) exec rake assets:precompile
+	bundle.ruby$(RUBY_VERSION) exec rake tmp:clear
 
 prepare_dirs:
 	install -d -m 755 $(DESTDIR)/srv/www/vhosts/opensuse.org/software/current
 	install -d -m 0750 $(DESTDIR)/srv/www/vhosts/opensuse.org/software/current/tmp/pids
 	install -d -m 0750 $(DESTDIR)/srv/www/vhosts/opensuse.org/software/current/log
+	install -d -m 755 $(DESTDIR)/usr/lib/sysusers.d
 	install -d -m 755 $(DESTDIR)/usr/lib/systemd/system
 	install -d -m 755 $(DESTDIR)/etc/apache2/vhosts.d
 	install -d -m 755 $(DESTDIR)/etc/logrotate.d
 	install -d -m 755 $(DESTDIR)/var/log/apache2
 
 system_files: prepare_dirs
+	install -m 644 dist/system-user-soorun.conf $(DESTDIR)/usr/lib/sysusers.d
 	install -m 644 dist/software_opensuse_org.service $(DESTDIR)/usr/lib/systemd/system/
 	install -m 644 dist/vhost-software_opensuse_org.conf $(DESTDIR)/etc/apache2/vhosts.d/
 	install -m 644 dist/apache2-software.o.o.lr $(DESTDIR)/etc//logrotate.d/software_opensuse_org-apache2
 
 app_files: prepare_dirs cleanup
 	cp -a * .bundle $(DESTDIR)/srv/www/vhosts/opensuse.org/software/current/
+	rm $(DESTDIR)/srv/www/vhosts/opensuse.org/software/current/soorun.pre
 
 log_files: prepare_dirs
 	touch $(DESTDIR)/var/log/apache2/software.opensuse.org-access.log
 	touch $(DESTDIR)/var/log/apache2/software.opensuse.org-error.log
 
 cleanup: permission_cleanup
-	rm -rf tmp test log dist opensuse-theme-chameleon
+	rm -rf tmp test log dist
 	rm -f config/deploy.rb CONTRIBUTING.md Dockerfile LICENSE README.md TODO docker-compose.override.yml.example docker-compose.yml Gemfile.next Gemfile.next.lock
 	find . -name '*.[cha]' -print0 | xargs -0 rm
 	# remove .gitignore
@@ -61,22 +64,4 @@ permission_cleanup:
 	 chmod    o+X  .
 	 chmod -R o+rX public
 	 chmod -R o+rX public/assets/*
-
-update-chameleon:
-	rm -rf app/assets/stylesheets/chameleon
-	mkdir -p app/assets/stylesheets/chameleon
-	rm -rf app/assets/javascript/chameleon
-	mkdir -p app/assets/javascripts/chameleon
-	rm -rf app/assets/images/chameleon
-	mkdir -p app/assets/images/chameleon
-	rm -rf app/assets/fonts/chameleon
-	mkdir -p app/assets/fonts/chameleon
-	cp -r opensuse-theme-chameleon/dist/js/* app/assets/javascripts/chameleon/
-	cp -r opensuse-theme-chameleon/dist/css/* app/assets/stylesheets/chameleon/
-	cp -r opensuse-theme-chameleon/dist/fonts/* app/assets/fonts/chameleon/
-	cp -r opensuse-theme-chameleon/dist/images/* app/assets/images/chameleon/
-
-        # Fix font paths to be picked up by Rails
-	sed -i 's,url("../fonts/,font_url("chameleon/,g' app/assets/stylesheets/chameleon/chameleon.css
-	mv app/assets/stylesheets/chameleon/chameleon.css app/assets/stylesheets/chameleon/chameleon.css.scss
 

@@ -15,34 +15,34 @@ else
   gem 'rails', '~> 8.0'
 end
 # as asset pipeline
-gem 'sprockets-rails'
+gem 'propshaft'
+gem "importmap-rails", "~> 2.2"
 # as application server
 gem 'puma'
 # as templating engine
 gem 'haml-rails', '~> 2.0'
+# as database
+gem 'pg'
 
 # for appdata redirections (https -> http)
 gem 'open_uri_redirections'
-
-# for stylesheets
-gem 'sassc-rails'
-
-# as javascript asset compressor
-gem 'terser'
 
 # for translations
 gem 'fast_gettext', '>= 2.2.0'
 gem 'gettext_i18n_rails', '>= 1.8.1'
 gem 'rails-i18n'
 
-# for markdown in views
-gem 'redcarpet', '~> 3.5.1'
-
 # for setting environment variables
 gem 'dotenv-rails'
 
 # for logging
 gem 'lograge'
+
+# as scheduler
+gem 'clockwork'
+
+# as ActiveJob backend
+gem 'delayed_job_active_record'
 
 # as error catcher
 gem 'sentry-rails'
@@ -72,6 +72,10 @@ gem 'faraday-http-cache'
 gem 'faraday-mashify'
 gem 'faraday-retry'
 
+# for uncompressing files
+gem 'zlib'
+gem 'zstd-ruby'
+
 # needed to collect translatable strings
 # not needed at production
 group :development do
@@ -79,11 +83,12 @@ group :development do
   # we only need the rake tasks
   gem 'gettext', '>= 3.4.2', require: false
   gem 'ruby_parser', require: false
+  # for DB schema comments
+  gem 'annotaterb'
 end
 
 group :test do
   gem 'capybara'
-  gem 'faker'
   gem 'haml_lint', require: false
   gem 'rubocop'
   gem 'rubocop-minitest'
@@ -92,12 +97,9 @@ group :test do
   gem 'rubocop-capybara'
   gem 'rubocop-i18n'
   gem 'selenium-webdriver'
-  gem 'vcr'
-  gem 'webmock'
 end
 
 group :development, :test do
   gem 'pry'
   gem 'next_rails'
 end
-
