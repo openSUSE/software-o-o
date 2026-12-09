@@ -1,36 +1,10 @@
-# Annoying files
-nbproject
-._*
-.#*
-*~
-diff.diff
-.*.sw*
-.DS_Store
-.idea
-.directory
-
-# Bundler config/cache
-/.bundle
+# Bundler cache
 vendor/bundle
-
-# Static files in public
-public/111
-public/112
-public/113
-public/114
-public/121
-public/assets
-public/developer
-public/developer.html
-public/developer2
-public/images
-public/index.html
-public/package
 
 # File storage
 /storage
 
-# Logfiles and temfiles
+# Logfiles and tempfiles
 /log/*.log
 /tmp
 
@@ -38,9 +12,14 @@ public/package
 locale/*/software.edit.po
 locale/*/software.po.time_stamp
 
-# Local databases
-/db/*.sqlite3
-/db/*.db
-
-.byebug_history
+# local configuration
+/.bundle
 docker-compose.override.yml
+.env*
+.ackrc
+
+# genAI stuff
+AGENTS.md
+GLOSSARY.md
+/docs/agents
+
