@@ -30,7 +30,7 @@ class Package < ApplicationRecord
   before_create :add_main_package_weight
 
   scope :with_screenshots, -> { joins(:screenshots_attachments).distinct }
-  scope :without_screenshots, -> { left_joins(:screenshots_attachments).where(screenshots_attachments: { id: nil }).distinct }
+  scope :without_screenshots, -> { where.missing(:screenshots_attachments).distinct }
 
   def title
     read_attribute(:title) || name

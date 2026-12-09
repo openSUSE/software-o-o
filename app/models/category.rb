@@ -4,8 +4,9 @@ class Category < ApplicationRecord
   has_and_belongs_to_many :packages
   validates :name, presence: true
 
+  # Returns Category that occur at least 3 times in packages in this category.
   def related
-    packages.map(&:categories).flatten.uniq
+    packages.map(&:categories).flatten.tally.reject { |k, v| v < 3 || k == self }.keys
   end
 
   def icon
@@ -18,7 +19,7 @@ class Category < ApplicationRecord
       Office: 'fa-file-lines',
       Network: 'fa-wifi',
       Settings: 'fa-gear',
-      Utility: 'fa-screwdriver-wrench' }.with_indifferent_access[name]
+      Utility: 'fa-screwdriver-wrench' }.with_indifferent_access[name] || 'fa-layer-group'
   end
 end
 
