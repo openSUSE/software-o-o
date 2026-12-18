@@ -225,10 +225,12 @@ module OBS
       # Not every binary has published fileinfo. Skip if that is the case
       raise unless e.response[:status] == 404
     else
-      binary.description = fileinfo.description if fileinfo.description.present?
-      binary.summary = fileinfo.summary if fileinfo.summary.present?
-      # .size is a built-in method and has to be accessed via #[]
-      binary[:size] = fileinfo[:size] if fileinfo[:size].present?
+      if fileinfo.present?
+        binary.description = fileinfo.description if fileinfo.description.present?
+        binary.summary = fileinfo.summary if fileinfo.summary.present?
+        # .size is a built-in method and has to be accessed via #[]
+        binary[:size] = fileinfo[:size] if fileinfo[:size].present?
+      end
     end
     binary
   end
@@ -239,7 +241,7 @@ module OBS
   # @return [Fileinfo]
   def self.search_published_binary_fileinfo(binary)
     cache_key = ActiveSupport::Cache.expand_cache_key(binary, 'fileinfo')
-    Rails.cache.fetch(cache_key, expires_in: 2.hours) do
+    Rails.cache.fetch(cache_key, expires_in: 2.hours, skip_nil: true) do
       url = "/published/#{binary.project}/#{binary.repository}/#{binary.arch}/#{binary.filename}?view=fileinfo"
       OBS.client.get(url).body.fileinfo
     end
