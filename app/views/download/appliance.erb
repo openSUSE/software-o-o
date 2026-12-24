@@ -32,7 +32,7 @@
                 <div class="text-center col">
                
                   <h5><%= v[:flavor] + " " + _("Image:") %></h5>
-                  <a href="https://download.opensuse.org/repositories/<%= @project %>/images/<%= k %>">
+                  <a href="<%= v[:url] %>">
                     <button class="mb-3 mr-3 w-100 btn btn-primary">
                       <%= icon "download" %>
                       <span><%= k %></span>

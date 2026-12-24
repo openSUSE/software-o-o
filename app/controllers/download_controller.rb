@@ -17,19 +17,24 @@ class DownloadController < ApplicationController
       api_result_images = ApiConnect.get("/published/#{@project}/images")
       api_result_iso = ApiConnect.get("/published/#{@project}/images/iso")
       xpath = '/directory/entry'
+      images_url = "https://download.opensuse.org/repositories/#{@project}/images"
       if api_result_images
         doc = REXML::Document.new api_result_images.body
         data = {}
         doc.elements.each(xpath) do |e|
           filename = e.attributes['name']
           ext = ['.bz2', '.xz', '.qcow2', '.vdi', '.vmdk', '.vmx', '.ova']
-          data[filename] = { flavor: get_image_type(filename) } if ext.include? File.extname(filename)
+          next unless ext.include? File.extname(filename)
+
+          data[filename] = { flavor: get_image_type(filename), url: "#{images_url}/#{filename}" }
         end
         if api_result_iso
           dociso = REXML::Document.new api_result_iso.body
           dociso.elements.each(xpath) do |e|
             filename = e.attributes['name']
-            data[filename] = { flavor: get_image_type(filename) } if File.extname(filename) == '.iso'
+            next unless File.extname(filename) == '.iso'
+
+            data[filename] = { flavor: get_image_type(filename), url: "#{images_url}/iso/#{filename}" }
           end
         end
         data
